@@ -1,4 +1,4 @@
-# IPMenuBarLocation
+# MenuIP
 
 Menu bar macOS app that displays:
 
@@ -11,9 +11,11 @@ The app runs as an accessory app (`LSUIElement`) and refreshes every 60 seconds,
 ## Behavior
 
 - Menu bar title format: `<IP> · <Location> · <ISP>`
+- Visibility toggles for location and ISP in the menu bar title
+- First-launch prompt to enable open-at-login, with persistent toggle in menu
 - Location display format: `City, Region, Country`
 - Status states: startup, updating, ready, and error
-- Manual actions in menu: refresh, copy IP, open Network settings, quit
+- Manual actions in menu: refresh, copy IP, open Network settings, toggle open-at-login, quit
 
 ## Data Sources
 
@@ -41,10 +43,11 @@ Supported environment variables:
 | --- | --- | --- |
 | `VERSION` | `1.0.0` | `CFBundleShortVersionString` |
 | `BUILD_NUMBER` | `1` | `CFBundleVersion` |
-| `BUNDLE_ID` | `com.moises.ipmenubarlocation` | `CFBundleIdentifier` |
+| `BUNDLE_ID` | `com.moises.menuip` | `CFBundleIdentifier` |
 | `SIGN_IDENTITY` | `-` | Code signing identity (`-` for ad-hoc) |
+| `ICON_SOURCE` | `~/Downloads/MenuIP.icon` | Icon source (`.icon`, `.iconset`, `.icns`, or `.png`) |
 
 Packaging output:
 
-- `dist/IPMenuBarLocation.app`
-- `dist/IPMenuBarLocation-<VERSION>-macOS.zip`
+- `dist/MenuIP.app`
+- `dist/MenuIP-<VERSION>-macOS.zip`

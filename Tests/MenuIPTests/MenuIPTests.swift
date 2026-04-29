@@ -1,5 +1,5 @@
 import Testing
-@testable import IPMenuBarLocation
+@testable import MenuIP
 
 @Test
 func compactDescriptionUsesAvailableParts() {
@@ -17,4 +17,16 @@ func compactDescriptionFallsBackWhenMissingValues() {
 func ispDescriptionFallsBackWhenMissingValue() {
     let data = IPGeoData(city: nil, region: nil, country: nil, isp: " ")
     #expect(ISPFormatter.description(from: data) == "Unknown ISP")
+}
+
+@Test
+func menuBarTitleCanHideLocationAndISP() {
+    let title = MenuBarTitleFormatter.title(
+        ip: "203.0.113.7",
+        location: "Austin, TX, US",
+        isp: "Example ISP",
+        showLocation: false,
+        showISP: false
+    )
+    #expect(title == "203.0.113.7")
 }
